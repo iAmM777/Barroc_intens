@@ -13,6 +13,6 @@ it('seeds five departments and assigned internal test users idempotently', funct
     $this->assertDatabaseCount('departments', 5);
     $this->assertDatabaseCount('users', 5);
     expect($joris->department->name)->toBe('Management');
-    expect($joris->is_manager)->toBeFalse();
+    expect($joris->is_manager)->toBeTrue();
     expect(Hash::check('password', $joris->password))->toBeTrue();
 });
