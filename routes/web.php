@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\AccountController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\DepartmentController;
 use App\Http\Controllers\DepartmentDashboardController;
 use App\Http\Controllers\ProfileController;
 use App\Models\Department;
@@ -20,6 +21,10 @@ Route::middleware(['auth', 'verified'])->group(function () {
             ->middleware('department:'.$department)
             ->name($routeName);
     }
+
+    Route::middleware('can:manage-accounts')->group(function () {
+        Route::get('/departments', DepartmentController::class)->name('departments.index');
+    });
 
     Route::middleware('can:manage-accounts')->prefix('accounts')->name('accounts.')->group(function () {
         Route::get('/', [AccountController::class, 'index'])->name('index');

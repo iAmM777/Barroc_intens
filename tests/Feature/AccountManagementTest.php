@@ -21,6 +21,22 @@ it('lets managers list accounts', function () {
         ->assertSee($this->manager->email);
 });
 
+it('lets managers see an overview of all departments with their employees', function () {
+    $employee = User::factory()->inDepartment('Sales')->create(['name' => 'Verkoper Test']);
+    Department::firstOrCreate(['name' => 'Finance']);
+
+    $this->actingAs($this->manager)->get(route('departments.index'))
+        ->assertOk()
+        ->assertSeeInOrder(['Finance', 'Management', 'Sales'])
+        ->assertSee($employee->name);
+});
+
+it('forbids non-managers from the department overview', function () {
+    $employee = User::factory()->inDepartment('Sales')->create();
+
+    $this->actingAs($employee)->get(route('departments.index'))->assertForbidden();
+});
+
 it('lets managers create an employee linked to a department', function () {
     $finance = Department::factory()->create(['name' => 'Finance']);
 

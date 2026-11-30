@@ -17,6 +17,10 @@
                     </x-nav-link>
 
                     @can('manage-accounts')
+                        <x-nav-link :href="route('departments.index')" :active="request()->routeIs('departments.*')">
+                            {{ __('Afdelingen') }}
+                        </x-nav-link>
+
                         <x-nav-link :href="route('accounts.index')" :active="request()->routeIs('accounts.*')">
                             {{ __('Accountbeheer') }}
                         </x-nav-link>
@@ -78,6 +82,10 @@
             </x-responsive-nav-link>
 
             @can('manage-accounts')
+                <x-responsive-nav-link :href="route('departments.index')" :active="request()->routeIs('departments.*')">
+                    {{ __('Afdelingen') }}
+                </x-responsive-nav-link>
+
                 <x-responsive-nav-link :href="route('accounts.index')" :active="request()->routeIs('accounts.*')">
                     {{ __('Accountbeheer') }}
                 </x-responsive-nav-link>
