@@ -4,7 +4,7 @@ use App\Models\User;
 use Database\Seeders\BarrocIntensSeeder;
 use Illuminate\Support\Facades\Hash;
 
-it('seeds five departments and assigned internal test users idempotently', function () {
+it('seeds five departments, internal users, and 50 customers idempotently', function () {
     $this->seed(BarrocIntensSeeder::class);
     $this->seed(BarrocIntensSeeder::class);
 
@@ -12,6 +12,7 @@ it('seeds five departments and assigned internal test users idempotently', funct
 
     $this->assertDatabaseCount('departments', 5);
     $this->assertDatabaseCount('users', 5);
+    $this->assertDatabaseCount('customers', 50);
     expect($joris->department->name)->toBe('Management');
     expect($joris->is_manager)->toBeFalse();
     expect(Hash::check('password', $joris->password))->toBeTrue();
