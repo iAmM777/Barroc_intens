@@ -17,8 +17,8 @@
     <body class="font-sans text-barroc-dark antialiased">
         <div class="min-h-screen flex flex-col sm:justify-center items-center pt-6 sm:pt-0 bg-barroc-dark">
             <div>
-                <a href="/" class="text-white">
-                    <x-brand-logo class="text-5xl" />
+                <a href="/" class="block bg-white rounded-lg px-4 py-3">
+                    <x-brand-logo class="h-32 w-auto" />
                 </a>
             </div>
 

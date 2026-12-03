@@ -6,7 +6,7 @@
                 <!-- Logo -->
                 <div class="shrink-0 flex items-center">
                     <a href="{{ route('dashboard') }}" class="text-barroc-dark">
-                        <x-brand-logo class="text-2xl" />
+                        <x-brand-logo class="h-14 w-auto" />
                     </a>
                 </div>
 
