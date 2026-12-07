@@ -39,11 +39,6 @@ class User extends Authenticatable
         return $this->belongsTo(Department::class);
     }
 
-    public function dashboardRouteName(): string
-    {
-        return $this->department->dashboardRouteName();
-    }
-
     public function customerNotes(): HasMany
     {
         return $this->hasMany(CustomerNote::class);

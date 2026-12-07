@@ -1,7 +1,4 @@
 <x-guest-layout>
-    <h1 class="font-display text-3xl uppercase tracking-wide mb-1">Inloggen</h1>
-    <p class="text-sm text-gray-600 mb-6">Alleen voor medewerkers van Barroc Intens.</p>
-
     <!-- Session Status -->
     <x-auth-session-status class="mb-4" :status="session('status')" />
 
@@ -10,14 +7,14 @@
 
         <!-- Email Address -->
         <div>
-            <x-input-label for="email" value="E-mailadres" />
+            <x-input-label for="email" :value="__('Email')" />
             <x-text-input id="email" class="block mt-1 w-full" type="email" name="email" :value="old('email')" required autofocus autocomplete="username" />
             <x-input-error :messages="$errors->get('email')" class="mt-2" />
         </div>
 
         <!-- Password -->
         <div class="mt-4">
-            <x-input-label for="password" value="Wachtwoord" />
+            <x-input-label for="password" :value="__('Password')" />
 
             <x-text-input id="password" class="block mt-1 w-full"
                             type="password"
@@ -31,19 +28,19 @@
         <div class="block mt-4">
             <label for="remember_me" class="inline-flex items-center">
                 <input id="remember_me" type="checkbox" class="rounded border-gray-300 text-barroc-black shadow-sm focus:ring-barroc-gold" name="remember">
-                <span class="ms-2 text-sm text-gray-600">Ingelogd blijven</span>
+                <span class="ms-2 text-sm text-gray-600">{{ __('Remember me') }}</span>
             </label>
         </div>
 
-        <div class="flex items-center justify-end mt-6">
+        <div class="flex items-center justify-end mt-4">
             @if (Route::has('password.request'))
                 <a class="rounded-md text-sm text-gray-600 underline hover:text-barroc-black focus:outline-none focus:ring-2 focus:ring-barroc-gold focus:ring-offset-2" href="{{ route('password.request') }}">
-                    Wachtwoord vergeten?
+                    {{ __('Forgot your password?') }}
                 </a>
             @endif
 
             <x-primary-button class="ms-3">
-                Inloggen
+                {{ __('Log in') }}
             </x-primary-button>
         </div>
     </form>

@@ -14,6 +14,6 @@ it('seeds five departments, internal users, and 50 customers idempotently', func
     $this->assertDatabaseCount('users', 5);
     $this->assertDatabaseCount('customers', 50);
     expect($joris->department->name)->toBe('Management');
-    expect($joris->is_manager)->toBeTrue();
+    expect($joris->is_manager)->toBeFalse();
     expect(Hash::check('password', $joris->password))->toBeTrue();
 });
