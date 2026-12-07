@@ -56,7 +56,7 @@ test('authenticated users can access the customer list and edit form', function 
 
     $response = $this
         ->actingAs($user)
-        ->get(route('customerList'));
+        ->get(route('customers.index'));
 
     $response
         ->assertOk()
@@ -118,7 +118,7 @@ test('customer updates are visible through order invoice and maintenance relatio
 
     $response
         ->assertSessionHasNoErrors()
-        ->assertRedirect(route('customerList'));
+        ->assertRedirect(route('customers.index'));
 
     $this->assertDatabaseHas('customers', [
         'id' => $customer->id,

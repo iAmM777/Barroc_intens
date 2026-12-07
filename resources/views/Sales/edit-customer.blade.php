@@ -4,7 +4,7 @@
             <h2 class="font-display text-3xl font-semibold uppercase leading-tight tracking-wide text-barroc-black">
                 Klant bewerken: {{ $customer->company_name }}
             </h2>
-            <a href="{{ route('customerList') }}" class="text-sm font-medium text-barroc-black underline decoration-barroc-gold decoration-2 underline-offset-4 hover:text-yellow-700">
+            <a href="{{ route('customers.index') }}" class="text-sm font-medium text-barroc-black underline decoration-barroc-gold decoration-2 underline-offset-4 hover:text-yellow-700">
                 Terug naar klanten
             </a>
         </div>

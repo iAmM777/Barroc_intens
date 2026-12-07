@@ -73,7 +73,7 @@ class CustomerController extends Controller
         ]));
 
         return redirect()
-            ->route('customerList')
+            ->route('customers.index')
             ->with('status', 'Klantgegevens zijn bijgewerkt.');
     }
 
