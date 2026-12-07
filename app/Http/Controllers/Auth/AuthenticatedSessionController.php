@@ -28,7 +28,7 @@ class AuthenticatedSessionController extends Controller
 
         $request->session()->regenerate();
 
-        return redirect()->route($request->user()->dashboardRouteName());
+        return redirect()->intended(route('dashboard', absolute: false));
     }
 
     /**
