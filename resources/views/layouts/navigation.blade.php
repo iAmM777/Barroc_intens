@@ -15,7 +15,7 @@
                     <x-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard', '*.dashboard')">
                         {{ __('Dashboard') }}
                     </x-nav-link>
-                    <x-nav-link :href="route('customerList')" :active="request()->routeIs('customerList', 'customers.*')">
+                    <x-nav-link :href="route('customers.index')" :active="request()->routeIs('customerList', 'customers.*')">
                         Klanten
                     </x-nav-link>
 
@@ -83,7 +83,7 @@
             <x-responsive-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard', '*.dashboard')">
                 {{ __('Dashboard') }}
             </x-responsive-nav-link>
-            <x-responsive-nav-link :href="route('customerList')" :active="request()->routeIs('customerList', 'customers.*')">
+            <x-responsive-nav-link :href="route('customers.index')" :active="request()->routeIs('customerList', 'customers.*')">
                 Klanten
             </x-responsive-nav-link>
 
