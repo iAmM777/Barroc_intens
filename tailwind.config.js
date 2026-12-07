@@ -11,8 +11,16 @@ export default {
 
     theme: {
         extend: {
+            colors: {
+                barroc: {
+                    yellow: '#FFD700',
+                    'yellow-dark': '#E6C200',
+                    dark: '#212121',
+                },
+            },
             fontFamily: {
-                sans: ['Figtree', ...defaultTheme.fontFamily.sans],
+                sans: ['Roboto', ...defaultTheme.fontFamily.sans],
+                display: ['"Big Shoulders Display"', ...defaultTheme.fontFamily.sans],
             },
         },
     },
