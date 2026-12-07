@@ -66,8 +66,8 @@
                                 <th scope="col" class="px-6 py-3 text-left text-xs font-medium uppercase tracking-wide text-gray-500">Contactgegevens</th>
                                 <th scope="col" class="px-6 py-3 text-left text-xs font-medium uppercase tracking-wide text-gray-500">Factuuradres</th>
                                 <th scope="col" class="px-6 py-3 text-left text-xs font-medium uppercase tracking-wide text-gray-500">Status</th>
-                                <th scope="col" class="relative px-6 py-3">
-                                    <span class="sr-only">Acties</span>
+                                <th scope="col" class="px-6 py-3 text-right text-xs font-medium uppercase tracking-wide text-gray-500">
+                                    Acties
                                 </th>
                             </tr>
                         </thead>
@@ -95,9 +95,14 @@
                                         </span>
                                     </td>
                                     <td class="whitespace-nowrap px-6 py-4 text-right text-sm font-medium">
-                                        <a href="{{ route('customers.edit', $customer) }}" class="font-semibold text-indigo-700 underline decoration-indigo-300 decoration-2 underline-offset-4 hover:text-indigo-900">
+                                        <div class="flex justify-end gap-4">
+                                            <a href="{{ route('customers.show', $customer) }}" class="min-h-11 inline-flex items-center font-semibold text-indigo-700 underline decoration-indigo-300 decoration-2 underline-offset-4 hover:text-indigo-900">
+                                                Bekijken
+                                            </a>
+                                            <a href="{{ route('customers.edit', $customer) }}" class="min-h-11 inline-flex items-center font-semibold text-gray-700 underline decoration-gray-300 decoration-2 underline-offset-4 hover:text-gray-900">
                                             Bewerken
-                                        </a>
+                                            </a>
+                                        </div>
                                     </td>
                                 </tr>
                             @empty

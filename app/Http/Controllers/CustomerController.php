@@ -48,6 +48,131 @@ class CustomerController extends Controller
         ]);
     }
 
+    public function show(Request $request, Customer $customer): View
+    {
+        $tabs = [
+            'timeline' => 'Tijdlijn',
+            'notes' => 'Notities',
+            'appointments' => 'Afspraken',
+            'quotes' => 'Offertes',
+            'contracts' => 'Contracten',
+            'orders' => 'Bestellingen',
+            'tickets' => 'Storingen',
+        ];
+        $validated = $request->validate([
+            'tab' => ['nullable', Rule::in(array_keys($tabs))],
+        ]);
+        $customer->load([
+            'notes.user',
+            'maintenanceAppointments.ticket',
+            'quotes',
+            'contracts',
+            'orders',
+            'maintenanceTickets.product',
+        ]);
+
+        $timeline = collect()
+            ->concat($customer->notes->map(fn ($note): array => [
+                'type' => 'notes',
+                'date' => $note->created_at,
+                'title' => 'Gespreksnotitie',
+                'detail' => 'Notitie van '.$note->user->name,
+                'description' => $note->note,
+                'status' => null,
+                'follow_up' => $note->appointment_date,
+            ]))
+            ->concat($customer->maintenanceAppointments->map(fn ($appointment): array => [
+                'type' => 'appointments',
+                'date' => $appointment->start_time,
+                'title' => match ($appointment->appointment_type) {
+                    'levering_installatie' => 'Levering / installatie',
+                    'periodieke_keuring' => 'Periodieke keuring',
+                    'storing' => 'Storingsafspraak',
+                    default => 'Afspraak',
+                },
+                'detail' => 'Tot '.$appointment->end_time->format('d-m-Y H:i'),
+                'description' => $appointment->ticket?->description,
+                'status' => ucfirst(str_replace('_', ' ', $appointment->status)),
+                'follow_up' => null,
+            ]))
+            ->concat($customer->quotes->map(fn ($quote): array => [
+                'type' => 'quotes',
+                'date' => $quote->sent_at ?? $quote->created_at,
+                'title' => 'Offerte #'.$quote->id,
+                'detail' => null,
+                'description' => $quote->intake_notes,
+                'status' => ucfirst(str_replace('_', ' ', $quote->status)),
+                'follow_up' => null,
+            ]))
+            ->concat($customer->contracts->map(fn ($contract): array => [
+                'type' => 'contracts',
+                'date' => $contract->signed_at ?? $contract->start_date,
+                'title' => 'Contract '.$contract->contract_number,
+                'detail' => 'Startdatum '.$contract->start_date->format('d-m-Y'),
+                'description' => $contract->end_date
+                    ? 'Einddatum '.$contract->end_date->format('d-m-Y')
+                    : null,
+                'status' => ucfirst(str_replace('_', ' ', $contract->status)),
+                'follow_up' => null,
+            ]))
+            ->concat($customer->orders->map(fn ($order): array => [
+                'type' => 'orders',
+                'date' => $order->created_at,
+                'title' => 'Bestelling '.$order->order_number,
+                'detail' => null,
+                'description' => null,
+                'status' => ucfirst(str_replace('_', ' ', $order->status)),
+                'follow_up' => null,
+            ]))
+            ->concat($customer->maintenanceTickets->map(fn ($ticket): array => [
+                'type' => 'tickets',
+                'date' => $ticket->created_at,
+                'title' => 'Storing'.($ticket->product ? ' - '.$ticket->product->name : ''),
+                'detail' => $ticket->resolved_at
+                    ? 'Opgelost op '.$ticket->resolved_at->format('d-m-Y H:i')
+                    : null,
+                'description' => trim(($ticket->error_code ? $ticket->error_code."\n" : '').$ticket->description),
+                'status' => ucfirst(str_replace('_', ' ', $ticket->status)),
+                'follow_up' => null,
+            ]))
+            ->sortByDesc(fn (array $event) => $event['date']->getTimestamp())
+            ->values();
+
+        $activeTab = $validated['tab'] ?? 'timeline';
+        $events = $activeTab === 'timeline'
+            ? $timeline
+            : $timeline->where('type', $activeTab)->values();
+
+        return view('customers.show', [
+            'customer' => $customer,
+            'tabs' => $tabs,
+            'activeTab' => $activeTab,
+            'events' => $events,
+        ]);
+    }
+
+    public function storeNote(Request $request, Customer $customer): RedirectResponse
+    {
+        $validated = $request->validate([
+            'note' => ['required', 'string', 'max:10000'],
+            'appointment_date' => ['nullable', 'date'],
+        ], [
+            'note.required' => 'Vul een gespreksnotitie in.',
+            'note.max' => 'Een gespreksnotitie mag maximaal 10.000 tekens bevatten.',
+            'appointment_date.date' => 'Vul een geldige datum en tijd in.',
+        ]);
+
+        $customer->notes()->create([
+            'user_id' => $request->user()->id,
+            'note' => $validated['note'],
+            'appointment_date' => $validated['appointment_date'] ?? null,
+        ]);
+
+        return redirect()
+            ->route('customers.show', ['customer' => $customer, 'tab' => 'notes'])
+            ->with('status', 'Gespreksnotitie toegevoegd.');
+    }
+
     public function edit(Customer $customer): View
     {
         return view('Sales.edit-customer', compact('customer'));
