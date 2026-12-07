@@ -5,7 +5,9 @@ use App\Models\Customer;
 use App\Models\Department;
 use App\Models\Invoice;
 use App\Models\MaintenanceAppointment;
+use App\Models\MaintenanceTicket;
 use App\Models\Order;
+use App\Models\Quote;
 use App\Models\User;
 use App\Models\WorkOrder;
 
@@ -62,6 +64,7 @@ test('authenticated users can access the customer list and edit form', function 
         ->assertOk()
         ->assertSee('Oude bedrijfsnaam')
         ->assertSee('Oude Factuurstraat 1')
+        ->assertSee(route('customers.show', $customer), false)
         ->assertSee(route('customers.edit', $customer), false);
 
     $response = $this
@@ -295,4 +298,132 @@ test('rejects invalid email addresses and unsupported payment methods', function
     expect(session('errors')->get('payment_method'))
         ->toContain('Kies een geldige betaalwijze.');
     $this->assertDatabaseCount('customers', 0);
+});
+
+test('shows customer notes and commercial and maintenance history on the timeline', function () {
+    $customer = createCustomer();
+    $author = User::factory()->create();
+    $quote = Quote::create([
+        'customer_id' => $customer->id,
+        'created_by' => $author->id,
+        'intake_notes' => 'Wenst een nieuwe koffiemachine.',
+        'status' => 'verzonden',
+        'sent_at' => '2026-11-20 10:00:00',
+    ]);
+    $contract = Contract::create([
+        'contract_number' => 'CONTRACT-TIMELINE-1',
+        'customer_id' => $customer->id,
+        'quote_id' => $quote->id,
+        'start_date' => '2026-12-01',
+        'status' => 'ondertekend',
+        'signed_at' => '2026-11-22 12:00:00',
+    ]);
+    $order = Order::create([
+        'order_number' => 'ORDER-TIMELINE-1',
+        'contract_id' => $contract->id,
+        'customer_id' => $customer->id,
+        'status' => 'in_behandeling',
+    ]);
+    $ticket = MaintenanceTicket::create([
+        'customer_id' => $customer->id,
+        'reported_by' => $author->id,
+        'error_code' => 'E-42',
+        'description' => 'De machine warmt niet op.',
+        'status' => 'ingepland',
+    ]);
+    MaintenanceAppointment::create([
+        'customer_id' => $customer->id,
+        'ticket_id' => $ticket->id,
+        'technician_id' => $author->id,
+        'planner_id' => $author->id,
+        'appointment_type' => 'storing',
+        'start_time' => '2026-11-25 09:00:00',
+        'end_time' => '2026-11-25 10:00:00',
+        'status' => 'afgerond',
+    ]);
+    $customer->notes()->create([
+        'user_id' => $author->id,
+        'note' => 'Besproken: installatie op een rustig moment.',
+        'appointment_date' => '2026-12-10 14:30:00',
+    ]);
+
+    $response = $this->actingAs($author)
+        ->get(route('customers.show', $customer));
+
+    $response->assertOk()
+        ->assertSeeText('Tijdlijn')
+        ->assertSeeText('Afspraken')
+        ->assertSeeText('Offertes')
+        ->assertSeeText('Contracten')
+        ->assertSeeText('Bestellingen')
+        ->assertSeeText('Storingen')
+        ->assertSeeText('Besproken: installatie op een rustig moment.')
+        ->assertSeeText('Storingsafspraak')
+        ->assertSeeText('Wenst een nieuwe koffiemachine.')
+        ->assertSeeText('CONTRACT-TIMELINE-1')
+        ->assertSeeText('ORDER-TIMELINE-1')
+        ->assertSeeText('De machine warmt niet op.')
+        ->assertSeeText('Gesprek vastleggen');
+
+    $quotesTab = $this->get(route('customers.show', ['customer' => $customer, 'tab' => 'quotes']));
+
+    $quotesTab->assertOk()
+        ->assertSeeText('Wenst een nieuwe koffiemachine.')
+        ->assertDontSeeText('Besproken: installatie op een rustig moment.')
+        ->assertDontSeeText('De machine warmt niet op.');
+});
+
+test('saves customer conversation notes with the signed-in author and escapes the note', function () {
+    $customer = createCustomer();
+    $author = User::factory()->create();
+    $note = 'Wens besproken: <script>alert("xss")</script>';
+
+    $response = $this->actingAs($author)
+        ->post(route('customers.notes.store', $customer), [
+            'note' => $note,
+            'appointment_date' => '2026-12-10T14:30',
+        ]);
+
+    $response->assertRedirect(route('customers.show', ['customer' => $customer, 'tab' => 'notes']))
+        ->assertSessionHas('status', 'Gespreksnotitie toegevoegd.');
+    $this->assertDatabaseHas('customer_notes', [
+        'customer_id' => $customer->id,
+        'user_id' => $author->id,
+        'note' => $note,
+        'appointment_date' => '2026-12-10 14:30:00',
+    ]);
+
+    $details = $this->get(route('customers.show', ['customer' => $customer, 'tab' => 'notes']));
+
+    $details->assertOk()
+        ->assertSee('&lt;script&gt;', false)
+        ->assertDontSee('<script>alert("xss")</script>', false)
+        ->assertSeeText('Notitie van '.$author->name);
+});
+
+test('rejects empty customer conversation notes without saving them', function () {
+    $customer = createCustomer();
+
+    $response = $this->actingAs(User::factory()->create())
+        ->from(route('customers.show', ['customer' => $customer, 'tab' => 'notes']))
+        ->post(route('customers.notes.store', $customer), [
+            'note' => '',
+            'appointment_date' => 'not-a-date',
+        ]);
+
+    $response->assertSessionHasErrors(['note', 'appointment_date'])
+        ->assertRedirect(route('customers.show', ['customer' => $customer, 'tab' => 'notes']));
+    expect(session('errors')->get('note'))->toContain('Vul een gespreksnotitie in.');
+    $this->assertDatabaseCount('customer_notes', 0);
+});
+
+test('guests cannot add customer conversation notes', function () {
+    $customer = createCustomer();
+
+    $response = $this->post(route('customers.notes.store', $customer), [
+        'note' => 'Afspraak gemaakt.',
+    ]);
+
+    $response->assertRedirect(route('login'));
+    $this->assertDatabaseCount('customer_notes', 0);
 });
