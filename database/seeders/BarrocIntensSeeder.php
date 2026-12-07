@@ -2,6 +2,7 @@
 
 namespace Database\Seeders;
 
+use App\Models\Customer;
 use App\Models\Department;
 use App\Models\User;
 use Illuminate\Database\Seeder;
@@ -38,6 +39,12 @@ class BarrocIntensSeeder extends Seeder
                     'is_active' => true,
                 ],
             );
+        }
+
+        $customersToCreate = max(0, 50 - Customer::query()->count());
+
+        if ($customersToCreate > 0) {
+            Customer::factory()->count($customersToCreate)->create();
         }
     }
 }

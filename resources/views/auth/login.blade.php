@@ -30,14 +30,14 @@
         <!-- Remember Me -->
         <div class="block mt-4">
             <label for="remember_me" class="inline-flex items-center">
-                <input id="remember_me" type="checkbox" class="rounded border-gray-300 text-barroc-dark shadow-sm focus:ring-barroc-yellow" name="remember">
+                <input id="remember_me" type="checkbox" class="rounded border-gray-300 text-barroc-black shadow-sm focus:ring-barroc-gold" name="remember">
                 <span class="ms-2 text-sm text-gray-600">Ingelogd blijven</span>
             </label>
         </div>
 
         <div class="flex items-center justify-end mt-6">
             @if (Route::has('password.request'))
-                <a class="underline text-sm text-gray-600 hover:text-gray-900 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-barroc-yellow" href="{{ route('password.request') }}">
+                <a class="rounded-md text-sm text-gray-600 underline hover:text-barroc-black focus:outline-none focus:ring-2 focus:ring-barroc-gold focus:ring-offset-2" href="{{ route('password.request') }}">
                     Wachtwoord vergeten?
                 </a>
             @endif
