@@ -61,7 +61,8 @@ test('authenticated users can access the customer list and edit form', function 
     $response
         ->assertOk()
         ->assertSee('Oude bedrijfsnaam')
-        ->assertSee('Oude Factuurstraat 1');
+        ->assertSee('Oude Factuurstraat 1')
+        ->assertSee(route('customers.edit', $customer), false);
 
     $response = $this
         ->get(route('customers.edit', $customer));
@@ -118,6 +119,7 @@ test('customer updates are visible through order invoice and maintenance relatio
 
     $response
         ->assertSessionHasNoErrors()
+        ->assertSessionHas('status', 'Klantgegevens zijn bijgewerkt.')
         ->assertRedirect(route('customers.index'));
 
     $this->assertDatabaseHas('customers', [

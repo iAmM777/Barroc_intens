@@ -131,7 +131,10 @@
                     </div>
                 </section>
 
-                <div class="flex justify-end">
+                <div class="flex flex-col-reverse justify-end gap-3 sm:flex-row">
+                    <a href="{{ route('customers.index') }}" class="inline-flex items-center justify-center rounded-md border border-gray-300 bg-white px-4 py-2 text-sm font-semibold text-gray-700 shadow-sm hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-barroc-gold focus:ring-offset-2">
+                        Annuleren
+                    </a>
                     <button type="submit" class="rounded-md border border-barroc-black bg-barroc-black px-4 py-2 text-sm font-semibold text-barroc-gold shadow-sm transition hover:border-barroc-gold hover:bg-barroc-gold hover:text-barroc-black focus:outline-none focus:ring-2 focus:ring-barroc-gold focus:ring-offset-2">
                         Wijzigingen opslaan
                     </button>

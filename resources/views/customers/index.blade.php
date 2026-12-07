@@ -17,6 +17,11 @@
                     {{ session('success') }}
                 </div>
             @endif
+            @if (session('status'))
+                <div role="status" class="rounded-md bg-green-50 p-4 text-sm text-green-800">
+                    {{ session('status') }}
+                </div>
+            @endif
 
             <section class="rounded-lg bg-white p-6 shadow-sm">
                 <form method="GET" action="{{ route('customers.index') }}" class="grid grid-cols-1 items-end gap-4 sm:grid-cols-3">
@@ -61,6 +66,9 @@
                                 <th scope="col" class="px-6 py-3 text-left text-xs font-medium uppercase tracking-wide text-gray-500">Contactgegevens</th>
                                 <th scope="col" class="px-6 py-3 text-left text-xs font-medium uppercase tracking-wide text-gray-500">Factuuradres</th>
                                 <th scope="col" class="px-6 py-3 text-left text-xs font-medium uppercase tracking-wide text-gray-500">Status</th>
+                                <th scope="col" class="relative px-6 py-3">
+                                    <span class="sr-only">Acties</span>
+                                </th>
                             </tr>
                         </thead>
                         <tbody class="divide-y divide-gray-200 bg-white">
@@ -86,10 +94,15 @@
                                             {{ $statuses[$customer->status] }}
                                         </span>
                                     </td>
+                                    <td class="whitespace-nowrap px-6 py-4 text-right text-sm font-medium">
+                                        <a href="{{ route('customers.edit', $customer) }}" class="font-semibold text-indigo-700 underline decoration-indigo-300 decoration-2 underline-offset-4 hover:text-indigo-900">
+                                            Bewerken
+                                        </a>
+                                    </td>
                                 </tr>
                             @empty
                                 <tr>
-                                    <td colspan="5" class="px-6 py-10 text-center text-sm text-gray-500">
+                                    <td colspan="6" class="px-6 py-10 text-center text-sm text-gray-500">
                                         Geen klanten gevonden.
                                     </td>
                                 </tr>
