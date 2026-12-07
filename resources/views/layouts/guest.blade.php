@@ -15,15 +15,15 @@
         <!-- Scripts -->
         @vite(['resources/css/app.css', 'resources/js/app.js'])
     </head>
-    <body class="font-sans text-barroc-black antialiased">
-        <div class="flex min-h-screen flex-col items-center justify-center bg-neutral-100 px-4 py-8 sm:py-0">
+    <body class="font-sans text-barroc-dark antialiased">
+        <div class="min-h-screen flex flex-col sm:justify-center items-center pt-6 sm:pt-0 bg-barroc-dark">
             <div>
-                <a href="/">
-                    <x-application-logo class="text-3xl" />
+                <a href="/" class="block bg-white rounded-lg px-4 py-3">
+                    <x-brand-logo class="h-32 w-auto" />
                 </a>
             </div>
 
-            <div class="mt-6 w-full overflow-hidden rounded-lg border-t-4 border-barroc-gold bg-white px-6 py-6 shadow-md sm:max-w-md">
+            <div class="w-full sm:max-w-md mt-6 px-6 py-6 bg-white shadow-md border-t-4 border-barroc-yellow overflow-hidden sm:rounded-lg">
                 {{ $slot }}
             </div>
         </div>

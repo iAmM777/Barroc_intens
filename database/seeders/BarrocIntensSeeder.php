@@ -21,7 +21,7 @@ class BarrocIntensSeeder extends Seeder
         }
 
         $users = [
-            ['name' => 'Joris Pulles', 'email' => 'joris.pulles@example.test', 'department' => 'Management'],
+            ['name' => 'Joris Pulles', 'email' => 'joris.pulles@example.test', 'department' => 'Management', 'is_manager' => true],
             ['name' => 'Maarten Pulles', 'email' => 'maarten.pulles@example.test', 'department' => 'Finance'],
             ['name' => 'John Vrees', 'email' => 'john.vrees@example.test', 'department' => 'Sales'],
             ['name' => 'Simon Nagelkerke', 'email' => 'simon.nagelkerke@example.test', 'department' => 'Inkoop'],
@@ -35,7 +35,7 @@ class BarrocIntensSeeder extends Seeder
                     'department_id' => $departments[$user['department']]->id,
                     'name' => $user['name'],
                     'password' => 'password',
-                    'is_manager' => false,
+                    'is_manager' => $user['is_manager'] ?? false,
                     'is_active' => true,
                 ],
             );

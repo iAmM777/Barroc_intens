@@ -5,19 +5,29 @@
             <div class="flex">
                 <!-- Logo -->
                 <div class="shrink-0 flex items-center">
-                    <a href="{{ route('dashboard') }}" class="text-2xl">
-                        <x-application-logo />
+                    <a href="{{ route('dashboard') }}" class="text-barroc-dark">
+                        <x-brand-logo class="h-14 w-auto" />
                     </a>
                 </div>
 
                 <!-- Navigation Links -->
                 <div class="hidden space-x-8 sm:-my-px sm:ms-10 sm:flex">
-                    <x-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
+                    <x-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard', '*.dashboard')">
                         {{ __('Dashboard') }}
                     </x-nav-link>
                     <x-nav-link :href="route('customerList')" :active="request()->routeIs('customerList', 'customers.*')">
                         Klanten
                     </x-nav-link>
+
+                    @can('manage-accounts')
+                        <x-nav-link :href="route('departments.index')" :active="request()->routeIs('departments.*')">
+                            {{ __('Afdelingen') }}
+                        </x-nav-link>
+
+                        <x-nav-link :href="route('accounts.index')" :active="request()->routeIs('accounts.*')">
+                            {{ __('Accountbeheer') }}
+                        </x-nav-link>
+                    @endcan
                 </div>
             </div>
 
@@ -70,12 +80,22 @@
     <!-- Responsive Navigation Menu -->
     <div :class="{'block': open, 'hidden': ! open}" class="hidden border-t border-white/10 bg-barroc-black sm:hidden">
         <div class="space-y-1 pb-3 pt-2">
-            <x-responsive-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
+            <x-responsive-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard', '*.dashboard')">
                 {{ __('Dashboard') }}
             </x-responsive-nav-link>
             <x-responsive-nav-link :href="route('customerList')" :active="request()->routeIs('customerList', 'customers.*')">
                 Klanten
             </x-responsive-nav-link>
+
+            @can('manage-accounts')
+                <x-responsive-nav-link :href="route('departments.index')" :active="request()->routeIs('departments.*')">
+                    {{ __('Afdelingen') }}
+                </x-responsive-nav-link>
+
+                <x-responsive-nav-link :href="route('accounts.index')" :active="request()->routeIs('accounts.*')">
+                    {{ __('Accountbeheer') }}
+                </x-responsive-nav-link>
+            @endcan
         </div>
 
         <!-- Responsive Settings Options -->
