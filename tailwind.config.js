@@ -11,18 +11,8 @@ export default {
 
     theme: {
         extend: {
-            colors: {
-                barroc: {
-                    black: '#212121',
-                    gold: '#ffd700',
-                    yellow: '#FFD700',
-                    'yellow-dark': '#E6C200',
-                    dark: '#212121',
-                },
-            },
             fontFamily: {
-                display: ['Big Shoulders Display', ...defaultTheme.fontFamily.sans],
-                sans: ['Roboto', ...defaultTheme.fontFamily.sans],
+                sans: ['Figtree', ...defaultTheme.fontFamily.sans],
             },
         },
     },
