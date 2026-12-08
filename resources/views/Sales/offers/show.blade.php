@@ -13,8 +13,8 @@
         </div>
     </x-slot>
 
-    <div class="space-y-6 py-8">
-        <div class="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+    <div class="offer-page-shell space-y-6 py-8">
+        <div class="offer-screen-only mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
             <div class="flex items-center gap-3">
                 <span class="rounded-full bg-gray-100 px-3 py-1 text-sm font-semibold">{{ ucfirst($quote->status) }}</span>
                 @if ($quote->sent_at)
@@ -42,7 +42,7 @@
         </div>
 
         @if (session('status'))
-            <div role="status" class="mx-auto max-w-5xl rounded-md bg-green-50 p-4 text-sm text-green-800">
+            <div role="status" class="offer-screen-only mx-auto max-w-5xl rounded-md bg-green-50 p-4 text-sm text-green-800">
                 {{ session('status') }}
             </div>
         @endif

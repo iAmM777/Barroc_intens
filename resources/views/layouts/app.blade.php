@@ -21,7 +21,7 @@
 
             <!-- Page Heading -->
             @isset($header)
-                <header class="border-b-4 border-barroc-gold bg-white shadow-sm">
+                <header class="offer-page-header border-b-4 border-barroc-gold bg-white shadow-sm">
                     <div class="max-w-7xl mx-auto py-6 px-4 sm:px-6 lg:px-8 font-display text-3xl uppercase tracking-wide">
                         {{ $header }}
                     </div>

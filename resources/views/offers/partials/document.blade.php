@@ -14,9 +14,11 @@
     .offer-document .totals p { display: flex; justify-content: space-between; gap: 16px; margin: 8px 0; }
     .offer-document .signature { margin-top: 48px; padding: 18px; border: 1px solid #d1d5db; }
     @media print {
-        .offer-document { max-width: none; margin: 0; padding: 12mm; box-shadow: none; }
+        .offer-page-navigation, .offer-page-header, .offer-screen-only { display: none !important; }
+        .offer-page-shell { padding: 0 !important; }
+        .offer-document { width: 100%; max-width: none; margin: 0; padding: 12mm; box-shadow: none; }
         .offer-document tr, .offer-document .signature { break-inside: avoid; }
-        @page { margin: 12mm; }
+        @page { size: A4; margin: 0; }
     }
     @media (max-width: 600px) {
         .offer-document { margin: 12px; padding: 24px 18px; }
