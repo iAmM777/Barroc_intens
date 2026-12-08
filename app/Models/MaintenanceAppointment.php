@@ -45,12 +45,12 @@ class MaintenanceAppointment extends Model
 
     public function technician(): BelongsTo
     {
-        return $this->belongsTo(User::class, 'technician_id');
+        return $this->belongsTo(User::class, 'technician_id')->withTrashed();
     }
 
     public function planner(): BelongsTo
     {
-        return $this->belongsTo(User::class, 'planner_id');
+        return $this->belongsTo(User::class, 'planner_id')->withTrashed();
     }
 
     public function workOrder(): HasOne

@@ -34,6 +34,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::post('/', [AccountController::class, 'store'])->name('store');
         Route::get('/{user}/edit', [AccountController::class, 'edit'])->name('edit');
         Route::put('/{user}', [AccountController::class, 'update'])->name('update');
+        Route::delete('/{user}', [AccountController::class, 'destroy'])->name('destroy');
     });
 });
 

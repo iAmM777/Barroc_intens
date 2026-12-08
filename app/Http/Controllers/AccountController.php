@@ -7,6 +7,7 @@ use App\Http\Requests\UpdateAccountRequest;
 use App\Models\Department;
 use App\Models\User;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
 use Illuminate\View\View;
 
 class AccountController extends Controller
@@ -54,5 +55,16 @@ class AccountController extends Controller
         $user->update($attributes);
 
         return redirect()->route('accounts.index')->with('status', 'Medewerker bijgewerkt.');
+    }
+
+    public function destroy(Request $request, User $user): RedirectResponse
+    {
+        abort_if($user->is($request->user()), 403);
+
+        $user->delete();
+
+        return redirect()
+            ->route('accounts.index')
+            ->with('status', 'Account verwijderd. Historische gegevens blijven bewaard.');
     }
 }

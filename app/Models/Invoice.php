@@ -55,6 +55,6 @@ class Invoice extends Model
 
     public function paidMarker(): BelongsTo
     {
-        return $this->belongsTo(User::class, 'paid_marked_by');
+        return $this->belongsTo(User::class, 'paid_marked_by')->withTrashed();
     }
 }
