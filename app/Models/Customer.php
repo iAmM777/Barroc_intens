@@ -42,7 +42,7 @@ class Customer extends Model
 
     public function bkrChecker(): BelongsTo
     {
-        return $this->belongsTo(User::class, 'bkr_checked_by');
+        return $this->belongsTo(User::class, 'bkr_checked_by')->withTrashed();
     }
 
     public function notes(): HasMany

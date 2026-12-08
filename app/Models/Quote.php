@@ -3,11 +3,13 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
-#[Fillable(['customer_id', 'created_by', 'intake_notes', 'payment_interval', 'status', 'sent_at'])]
+#[Fillable(['customer_id', 'created_by', 'previous_contract_id', 'intake_notes', 'payment_interval', 'status', 'sent_at'])]
+#[Hidden(['signing_token_hash'])]
 class Quote extends Model
 {
     protected function casts(): array
@@ -24,7 +26,12 @@ class Quote extends Model
 
     public function creator(): BelongsTo
     {
-        return $this->belongsTo(User::class, 'created_by');
+        return $this->belongsTo(User::class, 'created_by')->withTrashed();
+    }
+
+    public function previousContract(): BelongsTo
+    {
+        return $this->belongsTo(Contract::class, 'previous_contract_id');
     }
 
     public function items(): HasMany

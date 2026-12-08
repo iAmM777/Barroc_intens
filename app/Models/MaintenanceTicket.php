@@ -29,7 +29,7 @@ class MaintenanceTicket extends Model
 
     public function reporter(): BelongsTo
     {
-        return $this->belongsTo(User::class, 'reported_by');
+        return $this->belongsTo(User::class, 'reported_by')->withTrashed();
     }
 
     public function appointments(): HasMany
