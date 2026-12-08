@@ -68,6 +68,19 @@
                         </div>
                     </section>
                 @endcan
+            @elseif ($department === 'Finance')
+                <section aria-labelledby="department-pages-heading" class="space-y-4">
+                    <div>
+                        <h3 id="department-pages-heading" class="font-display text-2xl font-semibold uppercase tracking-wide text-barroc-black">
+                            Finance
+                        </h3>
+                        <p class="text-sm text-gray-600">Beheer facturen en betalingsherinneringen.</p>
+                    </div>
+
+                    <a href="{{ route('finance.invoices.index') }}" class="group inline-flex min-h-11 items-center rounded-md border border-barroc-gold bg-barroc-gold px-4 py-2 text-sm font-semibold text-barroc-black hover:bg-amber-400 focus:outline-none focus:ring-2 focus:ring-barroc-gold">
+                        Naar factuurbeheer
+                    </a>
+                </section>
             @endif
         </div>
     </div>
