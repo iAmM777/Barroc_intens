@@ -46,5 +46,7 @@ class BarrocIntensSeeder extends Seeder
         if ($customersToCreate > 0) {
             Customer::factory()->count($customersToCreate)->create();
         }
+
+        $this->call(ProductCatalogSeeder::class);
     }
 }
