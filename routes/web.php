@@ -6,6 +6,7 @@ use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\DepartmentController;
 use App\Http\Controllers\DepartmentDashboardController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\Sales\OfferController;
 use App\Models\Department;
 use Illuminate\Support\Facades\Route;
 
@@ -47,5 +48,25 @@ Route::middleware('auth')->group(function () {
     Route::get('/customers/{customer}/edit', [CustomerController::class, 'edit'])->name('customers.edit');
     Route::put('/customers/{customer}', [CustomerController::class, 'update'])->name('customers.update');
 });
+
+Route::middleware(['auth', 'verified', 'department:Sales'])
+    ->prefix('sales/offers')
+    ->name('sales.offers.')
+    ->group(function () {
+        Route::get('/', [OfferController::class, 'index'])->name('index');
+        Route::get('/create', [OfferController::class, 'create'])->name('create');
+        Route::post('/', [OfferController::class, 'store'])->name('store');
+        Route::get('/{quote}', [OfferController::class, 'show'])->name('show');
+        Route::post('/{quote}/send', [OfferController::class, 'send'])->name('send');
+    });
+
+Route::get('/offers/{quote}/sign/{token}', [OfferController::class, 'signing'])
+    ->name('offers.sign');
+Route::post('/offers/{quote}/sign/{token}', [OfferController::class, 'sign'])
+    ->middleware('throttle:10,1')
+    ->name('offers.sign.store');
+Route::post('/offers/{quote}/reject/{token}', [OfferController::class, 'reject'])
+    ->middleware('throttle:10,1')
+    ->name('offers.sign.reject');
 
 require __DIR__.'/auth.php';

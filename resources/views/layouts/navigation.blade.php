@@ -15,19 +15,6 @@
                     <x-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard', '*.dashboard')">
                         {{ __('Dashboard') }}
                     </x-nav-link>
-                    <x-nav-link :href="route('customers.index')" :active="request()->routeIs('customers.*')">
-                        Klanten
-                    </x-nav-link>
-
-                    @can('manage-accounts')
-                        <x-nav-link :href="route('departments.index')" :active="request()->routeIs('departments.*')">
-                            {{ __('Afdelingen') }}
-                        </x-nav-link>
-
-                        <x-nav-link :href="route('accounts.index')" :active="request()->routeIs('accounts.*')">
-                            {{ __('Accountbeheer') }}
-                        </x-nav-link>
-                    @endcan
                 </div>
             </div>
 
@@ -83,19 +70,6 @@
             <x-responsive-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard', '*.dashboard')">
                 {{ __('Dashboard') }}
             </x-responsive-nav-link>
-            <x-responsive-nav-link :href="route('customers.index')" :active="request()->routeIs('customers.*')">
-                Klanten
-            </x-responsive-nav-link>
-
-            @can('manage-accounts')
-                <x-responsive-nav-link :href="route('departments.index')" :active="request()->routeIs('departments.*')">
-                    {{ __('Afdelingen') }}
-                </x-responsive-nav-link>
-
-                <x-responsive-nav-link :href="route('accounts.index')" :active="request()->routeIs('accounts.*')">
-                    {{ __('Accountbeheer') }}
-                </x-responsive-nav-link>
-            @endcan
         </div>
 
         <!-- Responsive Settings Options -->
