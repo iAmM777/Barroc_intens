@@ -7,13 +7,16 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
-#[Fillable(['customer_id', 'created_by', 'intake_notes', 'payment_interval', 'status', 'sent_at'])]
+#[Fillable(['customer_id', 'created_by', 'intake_notes', 'payment_interval', 'status', 'sent_at', 'grind_type', 'one_time_total', 'monthly_total', 'pricing_snapshot'])]
 class Quote extends Model
 {
     protected function casts(): array
     {
         return [
             'sent_at' => 'datetime',
+            'one_time_total' => 'decimal:2',
+            'monthly_total' => 'decimal:2',
+            'pricing_snapshot' => 'array',
         ];
     }
 

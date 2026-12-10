@@ -6,6 +6,7 @@ use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\DepartmentController;
 use App\Http\Controllers\DepartmentDashboardController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\QuoteController;
 use App\Models\Department;
 use Illuminate\Support\Facades\Route;
 
@@ -46,6 +47,15 @@ Route::middleware('auth')->group(function () {
 
     Route::get('/customers/{customer}/edit', [CustomerController::class, 'edit'])->name('customers.edit');
     Route::put('/customers/{customer}', [CustomerController::class, 'update'])->name('customers.update');
+
+    Route::middleware('department:Sales')->prefix('quotes')->name('quotes.')->group(function () {
+        Route::get('/', [QuoteController::class, 'index'])->name('index');
+        Route::get('/create', [QuoteController::class, 'create'])->name('create');
+        Route::post('/preview', [QuoteController::class, 'preview'])->name('preview');
+        Route::post('/', [QuoteController::class, 'store'])->name('store');
+        Route::get('/{quote}', [QuoteController::class, 'show'])->name('show');
+        Route::post('/{quote}/send', [QuoteController::class, 'send'])->name('send');
+    });
 });
 
 require __DIR__.'/auth.php';

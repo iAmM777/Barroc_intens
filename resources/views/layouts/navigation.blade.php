@@ -18,6 +18,11 @@
                     <x-nav-link :href="route('customers.index')" :active="request()->routeIs('customers.*')">
                         Klanten
                     </x-nav-link>
+                    @if (Auth::user()->canManageQuotes())
+                        <x-nav-link :href="route('quotes.index')" :active="request()->routeIs('quotes.*')">
+                            Offertes
+                        </x-nav-link>
+                    @endif
 
                     @can('manage-accounts')
                         <x-nav-link :href="route('departments.index')" :active="request()->routeIs('departments.*')">
@@ -86,6 +91,11 @@
             <x-responsive-nav-link :href="route('customers.index')" :active="request()->routeIs('customers.*')">
                 Klanten
             </x-responsive-nav-link>
+            @if (Auth::user()->canManageQuotes())
+                <x-responsive-nav-link :href="route('quotes.index')" :active="request()->routeIs('quotes.*')">
+                    Offertes
+                </x-responsive-nav-link>
+            @endif
 
             @can('manage-accounts')
                 <x-responsive-nav-link :href="route('departments.index')" :active="request()->routeIs('departments.*')">

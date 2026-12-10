@@ -4,6 +4,7 @@ namespace Database\Seeders;
 
 use App\Models\Customer;
 use App\Models\Department;
+use App\Models\Product;
 use App\Models\User;
 use Illuminate\Database\Seeder;
 
@@ -45,6 +46,17 @@ class BarrocIntensSeeder extends Seeder
 
         if ($customersToCreate > 0) {
             Customer::factory()->count($customersToCreate)->create();
+        }
+
+        $products = [
+            ['article_number' => 'MCH-LIGHT', 'name' => 'Barroc Light', 'category' => 'machine', 'price' => 89, 'installation_cost' => 75],
+            ['article_number' => 'MCH-DELUXE', 'name' => 'Barroc Deluxe', 'category' => 'machine', 'price' => 189, 'installation_cost' => 150],
+            ['article_number' => 'BEA-001', 'name' => 'Arabica Mild', 'category' => 'koffiebonen', 'price' => 16.5, 'installation_cost' => 0],
+            ['article_number' => 'BEA-002', 'name' => 'Espresso Intens', 'category' => 'koffiebonen', 'price' => 18.75, 'installation_cost' => 0],
+        ];
+
+        foreach ($products as $product) {
+            Product::updateOrCreate(['article_number' => $product['article_number']], $product);
         }
     }
 }
