@@ -1,5 +1,7 @@
 <?php
 
+use App\Models\Customer;
+use App\Models\CustomerNote;
 use App\Models\Department;
 use App\Models\User;
 
@@ -13,12 +15,60 @@ it('forbids non-managers from account management', function () {
     $this->actingAs($employee)->get(route('accounts.index'))->assertForbidden();
     $this->actingAs($employee)->post(route('accounts.store'), [])->assertForbidden();
     $this->actingAs($employee)->put(route('accounts.update', $employee), ['is_manager' => 1])->assertForbidden();
+    $this->actingAs($employee)->delete(route('accounts.destroy', $this->manager))->assertForbidden();
 });
 
 it('lets managers list accounts', function () {
     $this->actingAs($this->manager)->get(route('accounts.index'))
         ->assertOk()
         ->assertSee($this->manager->email);
+});
+
+it('lets managers remove another manager while preserving historical references', function () {
+    $otherManager = User::factory()
+        ->manager()
+        ->inDepartment('Management')
+        ->create(['name' => 'Vertrekkende manager']);
+    $customer = Customer::query()->create([
+        'company_name' => 'Historische klant BV',
+        'contact_name' => 'Contactpersoon',
+        'email' => 'historisch@example.test',
+        'phone' => '0612345678',
+        'billing_street' => 'Markt 1',
+        'billing_postal_code' => '1234 AB',
+        'billing_city' => 'Utrecht',
+        'delivery_street' => 'Haven 2',
+        'delivery_postal_code' => '2345 BC',
+        'delivery_city' => 'Rotterdam',
+        'payment_method' => 'factuur',
+    ]);
+    CustomerNote::query()->create([
+        'customer_id' => $customer->id,
+        'user_id' => $otherManager->id,
+        'note' => 'Notitie van vertrekkende manager.',
+    ]);
+
+    $response = $this->actingAs($this->manager)
+        ->delete(route('accounts.destroy', $otherManager));
+
+    $response->assertRedirect(route('accounts.index'))
+        ->assertSessionHas('status', 'Account verwijderd. Historische gegevens blijven bewaard.');
+    $this->assertSoftDeleted($otherManager);
+
+    $this->get(route('accounts.index'))
+        ->assertOk()
+        ->assertDontSee($otherManager->email);
+    $this->get(route('customers.show', $customer))
+        ->assertOk()
+        ->assertSeeText('Notitie van '.$otherManager->name);
+});
+
+it('does not let managers delete their own account', function () {
+    $this->actingAs($this->manager)
+        ->delete(route('accounts.destroy', $this->manager))
+        ->assertForbidden();
+
+    $this->assertNotSoftDeleted($this->manager);
 });
 
 it('lets managers see an overview of all departments with their employees', function () {
