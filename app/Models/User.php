@@ -45,6 +45,11 @@ class User extends Authenticatable
         return $this->department->dashboardRouteName();
     }
 
+    public function canManageQuotes(): bool
+    {
+        return $this->is_manager || $this->department->name === 'Sales';
+    }
+
     public function customerNotes(): HasMany
     {
         return $this->hasMany(CustomerNote::class);

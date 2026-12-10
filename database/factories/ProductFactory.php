@@ -127,9 +127,24 @@ class ProductFactory extends Factory
         ];
     }
 
-    public function machine(): static
+    public function machine(float $monthlyRate = 100, float $installationCost = 50): static
     {
-        return $this->state(fn (array $attributes): array => $this->catalogProduct('machine'));
+        return $this->state(fn (): array => [
+            ...$this->catalogProduct('machine'),
+            'category' => 'machine',
+            'price' => $monthlyRate,
+            'installation_cost' => $installationCost,
+        ]);
+    }
+
+    public function koffiebonen(float $pricePerKilogram = 20): static
+    {
+        return $this->state(fn (): array => [
+            ...$this->catalogProduct('koffiebonen'),
+            'category' => 'koffiebonen',
+            'price' => $pricePerKilogram,
+            'installation_cost' => 0,
+        ]);
     }
 
     public function coffeeBeans(): static

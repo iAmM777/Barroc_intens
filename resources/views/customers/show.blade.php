@@ -15,6 +15,11 @@
                 <a href="{{ route('customers.edit', $customer) }}" class="inline-flex min-h-12 items-center justify-center rounded-md border border-barroc-black bg-barroc-black px-4 text-sm font-semibold text-barroc-gold hover:bg-barroc-gold hover:text-barroc-black focus:outline-none focus:ring-2 focus:ring-barroc-gold focus:ring-offset-2">
                     Klantgegevens bewerken
                 </a>
+                @if (auth()->user()->canManageQuotes())
+                    <a href="{{ route('quotes.create', ['customer' => $customer->id]) }}" class="inline-flex min-h-12 items-center justify-center rounded-md border border-barroc-gold bg-barroc-gold px-4 text-sm font-semibold text-barroc-black hover:bg-white focus:outline-none focus:ring-2 focus:ring-barroc-gold focus:ring-offset-2">
+                        Nieuwe offerte
+                    </a>
+                @endif
             </div>
         </div>
     </x-slot>
